@@ -1,5 +1,3 @@
-# Modul 1 - Algoritma Searching
-
 # Pengertian Algoritma Searching
 
 Algoritma pencarian, dalam konteks komputasi dan ilmu komputer, adalah serangkaian instruksi atau prosedur yang dirancang untuk menemukan elemen atau informasi tertentu dalam suatu set data. Algoritma pencarian digunakan untuk mencari data yang sesuai dengan kriteria atau nilai yang diinginkan dalam struktur data seperti array, daftar, graf, pohon, atau database.
