@@ -283,7 +283,7 @@ print("Hasil DLS:")
 g.dls(1, 6, 2)
 ```
 
-# Iterative Deepening Search
+## Iterative Deepening Search
 
 ### Pengertian
 
