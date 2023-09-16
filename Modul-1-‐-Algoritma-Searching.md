@@ -22,31 +22,31 @@ Algoritma pencarian graf lain dalam kecerdasan buatan yang menjelajahi ruang pen
 
 1. Menginisiasi array visited dan queue dalam keadaan kosong 
 
-![BFS1](images/BFS%201.png)
+![BFS1](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/BFS%201.png)
 
 2. Push node 0 ke dalam queue dan tandai sebagai node yang telah dikunjungi
 
-![BFS2](images/BFS%202.png)
+![BFS2](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/BFS%202.png)
 
 3. Hapus node 0 dari bagian depan queue dan kunjungi tetangga yang belum dikunjungi, kemudian masukkan mereka ke dalam queue
 
-![BFS3](images/BFS%203.png)
+![BFS3](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/BFS%203.png)
 
 4. Hapus node 1 dari bagian depan queue dan kunjungi tetangga yang belum dikunjungi, kemudian masukkan mereka ke dalam queue.
 
-![BFS4](images/BFS%204.png)
+![BFS4](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/BFS%204.png)
 
 5. Hapus node 2 dari bagian depan queue dan kunjungi tetangga yang belum dikunjungi, kemudian masukkan mereka ke dalam queue.
 
-![BFS5](images/BFS%205.png)
+![BFS5](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/BFS%205.png)
 
 6. Hapus node 3 dari bagian depan queue dan kunjungi tetangga yang belum dikunjungi, kemudian masukkan mereka ke dalam queue. Namun, karena semua tetangga dari node 3 sudah dikunjungi, maka lanjutkan ke node berikutnya yang ada di depan queue.
 
-![BFS6](images/BFS%206.png)
+![BFS6](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/BFS%206.png)
 
 7. Hapus node 4 dari bagian depan queue dan kunjungi tetangga yang belum dikunjungi, kemudian masukkan mereka ke dalam queue. Namun, karena semua tetangga dari node 4 sudah dikunjungi, maka lanjutkan ke simpul berikutnya yang ada di depan queue.
 
-![BFS7](images/BFS%207.png)
+![BFS7](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/BFS%207.png)
 
 ### Kelebihan dan Kekurangan
 
@@ -124,27 +124,27 @@ Depth-First Search (DFS) adalah algoritma pencarian yang bertujuan untuk mengeks
 
 1. Menginisialisasi array untuk visited dan stack dalam keadaan kosong
 
-![DFS1](images/DFS%201.png)
+![DFS1](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/DFS%201.png)
 
 2. Kunjungi node 0 dan masukkan node-node yang bersebelahan dengan node 0 yang belum dikunjungi ke dalam stack
 
-![DFS2](images/DFS%202.png)
+![DFS2](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/DFS%202.png)
 
 3. Sekarang, node 1 berada di bagian atas tumpukan (stack), jadi kunjungi node 1, keluarkan node tersebut dari stack, dan masukkan semua node yang bersebelahan dengan node 1 yang belum dikunjungi ke dalam stack
 
-![DFS3](images/DFS%203.png)
+![DFS3](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/DFS%203.png)
 
 4. Sekarang, node 2 berada di bagian atas tumpukan (stack), jadi kunjungi node 2, keluarkan node tersebut dari stack, dan masukkan semua node yang bersebelahan dengan node 2 yang belum dikunjungi ke dalam stack (yaitu, node 3 dan 4)
 
-![DFS4](images/DFS%204.png)
+![DFS4](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/DFS%204.png)
 
 5. Sekarang, node 4 berada di bagian atas tumpukan (stack), jadi kunjungi node 4, keluarkan node tersebut dari tumpukan, dan masukkan semua node yang bersebelahan dengan node 4 yang belum dikunjungi ke dalam stack
 
-![DFS5](images/DFS%205.png)
+![DFS5](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/DFS%205.png)
 
 6. Sekarang, node 3 berada di bagian atas tumpukan (stack), jadi kunjungi node 3, keluarkan simpul tersebut dari stack, dan masukkan semua node yang bersebelahan dengan node 3 yang belum dikunjungi ke dalam stack.
 
-![DFS6](images/DFS%206.png)
+![DFS6](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/DFS%206.png)
 
 ### Kelebihan dan Kekurangan
 
@@ -409,7 +409,7 @@ A* (A-star) adalah algoritma pencarian berinformasi yang digunakan untuk menemuk
 4. A* secara iteratif memilih simpul dengan **f(n)** terendah untuk dieksplorasi. Jika simpul tersebut adalah solusi, pencarian selesai. Jika tidak, algoritma melanjutkan dengan mengeksplorasi simpul-simpul lain.
 5. Pencarian dilanjutkan hingga solusi ditemukan atau tidak ada simpul yang tersisa untuk dieksplorasi.
 
-![A](images/A.png)
+![A](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/A.png)
 
 ### Kelebihan dan Kelemahan
 
@@ -502,7 +502,7 @@ Best-First Search (BFS) adalah algoritma pencarian yang mengambil pendekatan heu
 4. Proses ini terus berlanjut hingga pencarian mencapai simpul tujuan atau tidak ada simpul yang tersisa untuk dieksplorasi.
 5. BFS dapat berhenti ketika simpul tujuan pertama kali ditemukan, tetapi ini mungkin bukan solusi optimal.
 
-![BestFS](images/BestFS.png)
+![BestFS](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/BestFS.png)
 
 **Contoh Study Case**
 
@@ -614,7 +614,7 @@ Greedy Search adalah jenis algoritma pencarian yang memilih simpul berikutnya be
 
 Temukan jalur dari S ke G menggunakan pencarian Greedy (Greedy Search). Nilai heuristik h dari setiap simpul ada di bawah nama simpul tersebut.
 
-![GreedyS](images/GreedyS.png)
+![GreedyS](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/GreedyS.png)
 
 **Solusi**
 
