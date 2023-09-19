@@ -488,6 +488,89 @@ else:
     print("Tidak ada jalur yang ditemukan.")
 ```
 
+## Greedy Search
+
+### Pengertian
+
+Greedy Search adalah jenis algoritma pencarian yang memilih simpul berikutnya berdasarkan kriteria yang tampaknya paling menguntungkan pada saat itu. Algoritma ini tidak mempertimbangkan solusi akhir atau jarak total yang sebenarnya, tetapi hanya memaksimalkan keuntungan segera di setiap langkah. Oleh karena itu, Greedy Search sering digunakan dalam masalah optimisasi yang memerlukan pengambilan keputusan segera.
+
+### Prinsip Kerja
+
+1. Algoritma dimulai dari simpul awal dan memilih simpul tetangga yang memiliki nilai heuristik atau skor paling tinggi. Skor ini mewakili seberapa baik simpul tersebut dalam mencapai tujuan.
+2. Pencarian dilanjutkan dari simpul yang terpilih ke simpul tetangga dengan skor tertinggi, tanpa memperhatikan solusi akhir atau jarak total yang sebenarnya.
+3. Proses ini berulang sampai pencarian mencapai simpul tujuan atau tidak ada simpul tetangga yang lebih menguntungkan yang tersisa untuk dieksplorasi.
+4. Greedy Search berfokus pada memaksimalkan kriteria lokal tanpa mempertimbangkan konsekuensi jangka panjang atau solusi global.
+
+**********************Contoh Case**********************
+
+Temukan jalur dari S ke G menggunakan pencarian Greedy (Greedy Search). Nilai heuristik h dari setiap simpul ada di bawah nama simpul tersebut.
+
+![GreedyS](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/GreedyS.png)
+
+**Solusi**
+
+1. Dimulai dari S, kita dapat melanjutkan ke A (h = 9) atau D (h = 5). Kita memilih D, karena memiliki biaya heuristik yang lebih rendah. 
+2. Sekarang, dari D, kita dapat beralih ke B (h = 4) atau E (h = 3). Kita memilih E dengan biaya heuristik yang lebih rendah.
+3. Akhirnya, dari E, kita pergi ke G (h = 0). Seluruh perjalanan ini ditampilkan dalam pohon pencarian di bawah ini, dalam warna biru.
+
+### Kelebihan dan Kekurangan
+
+******************Kelebihan******************
+
+- Algoritma yang sangat cepat, sehingga cocok untuk aplikasi di mana kecepatan sangat penting.
+- Memerlukan hanya sedikit memori, sehingga cocok untuk aplikasi yang memiliki keterbatasan memori.
+- Dapat disesuaikan dengan berbagai jenis masalah dan dapat dengan mudah diperluas untuk masalah yang lebih kompleks.
+
+******************Kelemahan******************
+
+- Karena hanya mempertimbangkan kriteria lokal, Greedy Search tidak menjamin solusi optimal. Algoritma ini dapat terjebak dalam minimum lokal yang tidak mengarah ke solusi terbaik secara global.
+- Algoritma ini tidak tahan terhadap perubahan dalam lingkungan atau masalah, karena hanya berfokus pada keuntungan segera.
+- Bukanlah algoritma yang lengkap, yang berarti bahwa tidak selalu menjamin menemukan solusi jika solusi tersebut ada. Hal ini dapat terjadi jika algoritma terjebak dalam siklus atau jika ruang pencarian terlalu kompleks.
+
+### Penerapan dalam code
+```python
+def greedy_search(graph, start, goal, heuristic):
+    current = start
+    path = [current]
+    
+    while current != goal:
+        neighbors = graph[current]
+        if not neighbors:
+            return None  # Tidak ada jalur yang ditemukan
+        
+        best_neighbor = min(neighbors, key=lambda neighbor: heuristic(neighbor, goal))
+        
+        path.append(best_neighbor)
+        current = best_neighbor
+    
+    return path
+
+# Contoh penggunaan
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F'],
+    'D': [],
+    'E': ['H'],
+    'F': ['I'],
+    'H': ['I'],
+    'I': []
+}
+
+start_node = 'A'
+goal_node = 'I'
+
+# Heuristik: Jumlah simpul yang tersisa menuju goal
+def heuristic(node, goal):
+    return len(graph) - ord(node) + len(graph) - ord(goal)
+
+path = greedy_search(graph, start_node, goal_node, heuristic)
+if path:
+    print("Jalur terbaik:", path)
+else:
+    print("Tidak ada jalur yang ditemukan.")
+```
+
 ## Best First Search
 
 ### Pengertian
@@ -597,89 +680,6 @@ else:
     print("Tidak ada jalur yang ditemukan.")
 ```
 
-## Greedy Search
-
-### Pengertian
-
-Greedy Search adalah jenis algoritma pencarian yang memilih simpul berikutnya berdasarkan kriteria yang tampaknya paling menguntungkan pada saat itu. Algoritma ini tidak mempertimbangkan solusi akhir atau jarak total yang sebenarnya, tetapi hanya memaksimalkan keuntungan segera di setiap langkah. Oleh karena itu, Greedy Search sering digunakan dalam masalah optimisasi yang memerlukan pengambilan keputusan segera.
-
-### Prinsip Kerja
-
-1. Algoritma dimulai dari simpul awal dan memilih simpul tetangga yang memiliki nilai heuristik atau skor paling tinggi. Skor ini mewakili seberapa baik simpul tersebut dalam mencapai tujuan.
-2. Pencarian dilanjutkan dari simpul yang terpilih ke simpul tetangga dengan skor tertinggi, tanpa memperhatikan solusi akhir atau jarak total yang sebenarnya.
-3. Proses ini berulang sampai pencarian mencapai simpul tujuan atau tidak ada simpul tetangga yang lebih menguntungkan yang tersisa untuk dieksplorasi.
-4. Greedy Search berfokus pada memaksimalkan kriteria lokal tanpa mempertimbangkan konsekuensi jangka panjang atau solusi global.
-
-**********************Contoh Case**********************
-
-Temukan jalur dari S ke G menggunakan pencarian Greedy (Greedy Search). Nilai heuristik h dari setiap simpul ada di bawah nama simpul tersebut.
-
-![GreedyS](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/GreedyS.png)
-
-**Solusi**
-
-1. Dimulai dari S, kita dapat melanjutkan ke A (h = 9) atau D (h = 5). Kita memilih D, karena memiliki biaya heuristik yang lebih rendah. 
-2. Sekarang, dari D, kita dapat beralih ke B (h = 4) atau E (h = 3). Kita memilih E dengan biaya heuristik yang lebih rendah.
-3. Akhirnya, dari E, kita pergi ke G (h = 0). Seluruh perjalanan ini ditampilkan dalam pohon pencarian di bawah ini, dalam warna biru.
-
-### Kelebihan dan Kekurangan
-
-******************Kelebihan******************
-
-- Algoritma yang sangat cepat, sehingga cocok untuk aplikasi di mana kecepatan sangat penting.
-- Memerlukan hanya sedikit memori, sehingga cocok untuk aplikasi yang memiliki keterbatasan memori.
-- Dapat disesuaikan dengan berbagai jenis masalah dan dapat dengan mudah diperluas untuk masalah yang lebih kompleks.
-
-******************Kelemahan******************
-
-- Karena hanya mempertimbangkan kriteria lokal, Greedy Search tidak menjamin solusi optimal. Algoritma ini dapat terjebak dalam minimum lokal yang tidak mengarah ke solusi terbaik secara global.
-- Algoritma ini tidak tahan terhadap perubahan dalam lingkungan atau masalah, karena hanya berfokus pada keuntungan segera.
-- Bukanlah algoritma yang lengkap, yang berarti bahwa tidak selalu menjamin menemukan solusi jika solusi tersebut ada. Hal ini dapat terjadi jika algoritma terjebak dalam siklus atau jika ruang pencarian terlalu kompleks.
-
-### Penerapan dalam code
-```python
-def greedy_search(graph, start, goal, heuristic):
-    current = start
-    path = [current]
-    
-    while current != goal:
-        neighbors = graph[current]
-        if not neighbors:
-            return None  # Tidak ada jalur yang ditemukan
-        
-        best_neighbor = min(neighbors, key=lambda neighbor: heuristic(neighbor, goal))
-        
-        path.append(best_neighbor)
-        current = best_neighbor
-    
-    return path
-
-# Contoh penggunaan
-graph = {
-    'A': ['B', 'C'],
-    'B': ['D', 'E'],
-    'C': ['F'],
-    'D': [],
-    'E': ['H'],
-    'F': ['I'],
-    'H': ['I'],
-    'I': []
-}
-
-start_node = 'A'
-goal_node = 'I'
-
-# Heuristik: Jumlah simpul yang tersisa menuju goal
-def heuristic(node, goal):
-    return len(graph) - ord(node) + len(graph) - ord(goal)
-
-path = greedy_search(graph, start_node, goal_node, heuristic)
-if path:
-    print("Jalur terbaik:", path)
-else:
-    print("Tidak ada jalur yang ditemukan.")
-```
-
 # Sources
 
-- [https://www.geeksforgeeks.org/breadth-first-search-or-bfs-for-a-graph/](https://www.geeksforgeeks.org/breadth-first-search-or-bfs-for-a-graph/)
+- https://www.geeksforgeeks.org/breadth-first-search-or-bfs-for-a-graph/
