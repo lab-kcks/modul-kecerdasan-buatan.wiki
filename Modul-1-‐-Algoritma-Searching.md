@@ -679,3 +679,7 @@ if path:
 else:
     print("Tidak ada jalur yang ditemukan.")
 ```
+
+# Sources
+
+- [https://www.geeksforgeeks.org/breadth-first-search-or-bfs-for-a-graph/](https://www.geeksforgeeks.org/breadth-first-search-or-bfs-for-a-graph/)
