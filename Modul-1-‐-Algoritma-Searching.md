@@ -1,685 +1,623 @@
-# Pengertian Algoritma Searching
+# Modul 1 - Algoritma Searching
 
-Algoritma pencarian, dalam konteks komputasi dan ilmu komputer, adalah serangkaian instruksi atau prosedur yang dirancang untuk menemukan elemen atau informasi tertentu dalam suatu set data. Algoritma pencarian digunakan untuk mencari data yang sesuai dengan kriteria atau nilai yang diinginkan dalam struktur data seperti array, daftar, graf, pohon, atau database.
+**Authors**
 
-# Uniformed Search
+[@sulthanrafliansyah](https://www.github.com/sulthanraflyy)
 
-Uniformed Search atau yang sering disebut blind search, merupakan metode pencarian yang tidak terdapat informasi tambahan mengenai kondisi di luar dari yang disediakan oleh masalah yang diberikan untuk membantu memecahkan permasalahan yang ada. Algoritma pencarian buta ini tidak memiliki heuristik khusus dalam domain atau pengetahuan sebelumnya tentang masalah tersebut.
+# Algoritma Searching dalam AI
 
-Contoh studi kasus penerapan uninformed search (pencarian tanpa informasi) dapat memberikan gambaran tentang bagaimana algoritma pencarian tanpa heuristik digunakan dalam situasi dunia nyata. Berikut adalah contoh kasus studi penerapan uninformed search:
+Kecerdasan Buatan adalah tentang menciptakan program komputer yang bisa bertindak pintar, seperti manusia. Salah satu cara komputer bertindak pintar adalah dengan menggunakan algoritma pencarian, yang mirip dengan kita mencari sesuatu.
 
-**Studi Kasus: Pencarian Jalan Terpendek dalam Peta Kota**
+Permasalahan Algoritma Searching terdiri dari: 
+- **A State Space** (Keadaan Sekarang)
+Himpunan dari semua keadaan yang mungkin di mana anda bisa berada.
+- **A Start State** (Sebuah Keadaan Awal)
+Keadaan di mana pencarian dimulai.
+- **A Goal State**
+Sebuah fungsi yang melihat keadaan saat ini dan mengembalikan apakah keadaan tersebut merupakan keadaan tujuan.
+- **Solution** 
+Solusi untuk masalah pencarian adalah urutan tindakan, yang disebut rencana yang mengubah kondisi awal ke kondisi tujuan.
+- Rencana ini dicapai melalui Algoritma Searching.
 
-**Deskripsi**: Misalkan Anda bekerja di departemen transportasi kota dan Anda bertanggung jawab untuk mengembangkan sistem navigasi untuk membantu pengguna menemukan jalur terpendek antara dua titik di kota Anda. Anda memiliki data berupa peta kota yang berisi jalan-jalan dan simpul-simpul yang mewakili persimpangan atau titik penting di kota Anda.
+**Perumpamaan**
 
-## Breadth First Search
+Bayangkan jika kamu berada di sebuah labirin. Labirin itu adalah *state space* (ruang keadaan), tempat di mana kamu bisa berada. Awalnya, kamu mulai di satu titik dalam labirin, itu adalah *start state* (keadaan awalmu). Tujuanmu adalah menemukan jalan keluar dari labirin, yang merupakan *goal state* (keadaan tujuanmu).
 
-### Pengertian
+Solusi untuk keluar dari labirin adalah rencana, seperti mengikuti petunjuk dari awal hingga akhir. Misalnya, berbelok ke kanan, kemudian ke kiri, dan seterusnya, hingga kamu keluar dari labirin.
 
-Algoritma pencarian graf lain dalam kecerdasan buatan yang menjelajahi ruang pencarian secara lebar untuk mencari tujuan dalam sebuah graph. Algoritma ini memulai pencarian dari simpul akar (root node) dan mengembangkan simpul penerus sebelum terus menjelajahi lebih jauh secara lebar dan menelusuri simpul-simpul tersebut daripada mencari secara mendalam.
+Algoritma pencarian adalah cara kita menemukan rencana tersebut. Misalnya, kita bisa mencoba satu langkah ke depan, kemudian memeriksa apakah kita sudah sampai di luar labirin. Jika belum, kita mencoba langkah lainnya. Begitu seterusnya hingga kita menemukan rencana yang benar untuk keluar.
 
-### Prinsip Kerja
 
-1. Menginisiasi array visited dan queue dalam keadaan kosong 
+## Jenis Algoritma Searching
+Ada terlalu banyak algoritme pencarian yang hebat di luar sana untuk dimuat dalam satu modul. Sebagai gantinya, modul ini akan membahas 6 algoritme pencarian dasar, dibagi menjadi dua kategori, seperti yang ditunjukkan di bawah ini. 
 
-![BFS1](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/BFS%201.png)
+![image](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/assets/103870239/25b7ecb5-8e14-4e9d-a475-d6fc0841301e)
 
-2. Push node 0 ke dalam queue dan tandai sebagai node yang telah dikunjungi
+# Uninformed Search Algorithms
+Pada bagian ini, kita akan membahas tentang metode searching yang tidak mengetahui apa pun tentang tujuan selain apa yang diberikan dalam soal itu sendiri. Metode-metode ini sering disebut *"blind search"* karena mereka tidak memiliki informasi khusus. Metode ini hanya menghasilkan gerakan-gerakan yang mungkin dan terus mencoba hingga menemukan tujuannya.
 
-![BFS2](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/BFS%202.png)
+Kita akan membahas tiga jenis pencarian ini pada modul 1:
 
-3. Hapus node 0 dari bagian depan queue dan kunjungi tetangga yang belum dikunjungi, kemudian masukkan mereka ke dalam queue
+1. Depth First Search
+2. Breadth First Search
+3. Uniform Cost Search
 
-![BFS3](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/BFS%203.png)
-
-4. Hapus node 1 dari bagian depan queue dan kunjungi tetangga yang belum dikunjungi, kemudian masukkan mereka ke dalam queue.
-
-![BFS4](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/BFS%204.png)
-
-5. Hapus node 2 dari bagian depan queue dan kunjungi tetangga yang belum dikunjungi, kemudian masukkan mereka ke dalam queue.
-
-![BFS5](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/BFS%205.png)
-
-6. Hapus node 3 dari bagian depan queue dan kunjungi tetangga yang belum dikunjungi, kemudian masukkan mereka ke dalam queue. Namun, karena semua tetangga dari node 3 sudah dikunjungi, maka lanjutkan ke node berikutnya yang ada di depan queue.
-
-![BFS6](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/BFS%206.png)
-
-7. Hapus node 4 dari bagian depan queue dan kunjungi tetangga yang belum dikunjungi, kemudian masukkan mereka ke dalam queue. Namun, karena semua tetangga dari node 4 sudah dikunjungi, maka lanjutkan ke simpul berikutnya yang ada di depan queue.
-
-![BFS7](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/BFS%207.png)
-
-### Kelebihan dan Kekurangan
-
-******************Kelebihan******************
-
-- Tidak akan menemui jalan buntu
-- Akan menemukan solusi yang minimum apabila terdapat lebih dari satu solusi
-
-********************Kekurangan********************
-
-- Membutuhkan memori yang lebih banyak karena menyimpan semua node dalam satu pohon
-- Membutuhkan waktu yang cukup lama karena menguji n level sebelum menemukan solusi di level ke-n+1
-
-### Penerapan dalam code
-
-```python
-from collections import deque
-
-# Membuat kelas untuk merepresentasikan graf
-class Graph:
-    def __init__(self):
-        self.graph = {}
-
-    # Menambahkan edge ke graf
-    def add_edge(self, node, neighbor):
-        if node in self.graph:
-            self.graph[node].append(neighbor)
-        else:
-            self.graph[node] = [neighbor]
-
-    # Melakukan BFS pada graf
-    def bfs(self, start_node):
-        visited = set()
-        queue = deque()
-
-        # Menambahkan node awal ke antrian dan tanda sebagai sudah dikunjungi
-        queue.append(start_node)
-        visited.add(start_node)
-
-        while queue:
-            # Mengambil node dari antrian
-            current_node = queue.popleft()
-            print(current_node, end=' ')
-
-            # Menelusuri tetangga-tetangga yang belum dikunjungi
-            if current_node in self.graph:
-                for neighbor in self.graph[current_node]:
-                    if neighbor not in visited:
-                        queue.append(neighbor)
-                        visited.add(neighbor)
-
-# Membuat objek graf
-g = Graph()
-
-# Menambahkan edge-edge ke graf
-g.add_edge(1, 2)
-g.add_edge(1, 3)
-g.add_edge(2, 4)
-g.add_edge(2, 5)
-g.add_edge(3, 6)
-g.add_edge(3, 7)
-
-# Memulai BFS dari node 1
-print("Hasil BFS:")
-g.bfs(1)
-```
+#### Untuk masing-masing pencarian ini, kita akan memiliki:
+- Sebuah **problem graph**, yang berisi node awal S dan node tujuan G.
+- Sebuah **strategi**, yang menggambarkan cara bagaimana graf akan dilalui untuk mencapai G.
+- Sebuah **fringe**, yang merupakan sebuah struktur data yang digunakan untuk menyimpan semua keadaan (node) yang mungkin untuk dilalui dari keadaan saat ini.
+- Sebuah **tree**, yang dihasilkan ketika melakukan perjalanan ke node tujuan.
+- Sebuah **solution plan**, yang merupakan urutan dari node-node dari S ke G.
 
 ## Depth First Search
+Depth-first search (DFS) adalah sebuah algoritma untuk menelusuri atau mencari struktur data *tree* atau *grapH*. Algoritme ini dimulai dari **root node** (memilih beberapa node sembarang sebagai node akar dalam kasus graf) dan menjelajahi sejauh mungkin di sepanjang setiap cabang sebelum melakukan penelusuran balik. Algoritma ini menggunakan strategi **Last-In-First-Out** dan karenanya diimplementasikan menggunakan **stack**.
 
-### Pengertian
+#### Contoh:
+- **Question**
+Which solution would DFS find to move from node S to node G if run on the graph below? 
 
-Depth-First Search (DFS) adalah algoritma pencarian yang bertujuan untuk mengeksplorasi semua node dalam sebuah struktur data graf atau pohon secara vertikal (kedalaman) sebelum menjelajahi cabang-cabang yang lain. Ini seperti mengikuti satu cabang dari pohon, mencapai ujungnya, lalu kembali untuk menjelajahi cabang lain jika masih ada yang belum dijelajahi.
+![image](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/assets/103870239/9198416f-0993-4579-92c4-74d4afb252e6)
 
-### Prinsip Kerja
+- **Solution & Path**
+S -> ... -> G 
 
-1. Menginisialisasi array untuk visited dan stack dalam keadaan kosong
+![image](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/assets/103870239/4dc21ce8-f926-470b-a7ca-7e29d5252537)   
 
-![DFS1](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/DFS%201.png)
+#### Code DFS in Python
+```python3
+# Python3 program to print DFS traversal
+# from a given graph
+from collections import defaultdict
 
-2. Kunjungi node 0 dan masukkan node-node yang bersebelahan dengan node 0 yang belum dikunjungi ke dalam stack
-
-![DFS2](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/DFS%202.png)
-
-3. Sekarang, node 1 berada di bagian atas tumpukan (stack), jadi kunjungi node 1, keluarkan node tersebut dari stack, dan masukkan semua node yang bersebelahan dengan node 1 yang belum dikunjungi ke dalam stack
-
-![DFS3](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/DFS%203.png)
-
-4. Sekarang, node 2 berada di bagian atas tumpukan (stack), jadi kunjungi node 2, keluarkan node tersebut dari stack, dan masukkan semua node yang bersebelahan dengan node 2 yang belum dikunjungi ke dalam stack (yaitu, node 3 dan 4)
-
-![DFS4](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/DFS%204.png)
-
-5. Sekarang, node 4 berada di bagian atas tumpukan (stack), jadi kunjungi node 4, keluarkan node tersebut dari tumpukan, dan masukkan semua node yang bersebelahan dengan node 4 yang belum dikunjungi ke dalam stack
-
-![DFS5](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/DFS%205.png)
-
-6. Sekarang, node 3 berada di bagian atas tumpukan (stack), jadi kunjungi node 3, keluarkan simpul tersebut dari stack, dan masukkan semua node yang bersebelahan dengan node 3 yang belum dikunjungi ke dalam stack.
-
-![DFS6](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/DFS%206.png)
-
-### Kelebihan dan Kekurangan
-
-******************Kelebihan******************
-
-- Meminimalkan penggunaan memori dibandingkan dengan algoritma BFS.
-- Dapat diimplementasikan baik secara rekursif maupun dengan menggunakan tumpukan (stack)
-
-********************Kekurangan********************
-
-- Tidak selalu menemukan jalur terpendek dalam graf berbobot
-- Bisa mengalami masalah stack overflow jika graf sangat dalam (bercabang dalam)
-
-### Penerapan dalam code
-
-```python
+# Kelas ini merepresentasikan sebuah graf yang diarahkan
+# menggunakan representasi daftar kejadian
 class Graph:
-    def __init__(self):
-        self.graph = {}
 
-    def add_edge(self, node, neighbor):
-        if node in self.graph:
-            self.graph[node].append(neighbor)
-        else:
-            self.graph[node] = [neighbor]
+	# Konstruktor
+	def __init__(self):
 
-    def dfs(self, start_node):
-        visited = set()
+		# Kamus default untuk menyimpan graf
+		self.graph = defaultdict(list)
 
-        def dfs_recursive(node):
-            if node not in visited:
-                visited.add(node)
-                print(node, end=' ')
+	# Fungsi untuk menambahkan tepi ke graf
+	def addEdge(self, u, v):
+		self.graph[u].append(v)
 
-                if node in self.graph:
-                    for neighbor in self.graph[node]:
-                        dfs_recursive(neighbor)
+	# Fungsi yang digunakan oleh DFS
+	def DFSUtil(self, v, visited):
 
-        dfs_recursive(start_node)
+		# Tandai node saat ini sebagai sudah dikunjungi
+		# dan cetak
+		visited.add(v)
+		print(v, end=' ')
 
-# Membuat objek graf
-g = Graph()
+		# Panggil rekursif untuk semua titik ujung
+		# yang berdekatan dengan titik ini
+		for neighbour in self.graph[v]:
+			if neighbour not in visited:
+				self.DFSUtil(neighbour, visited)
 
-# Menambahkan edge-edge ke graf
-g.add_edge(1, 2)
-g.add_edge(1, 3)
-g.add_edge(2, 4)
-g.add_edge(2, 5)
-g.add_edge(3, 6)
-g.add_edge(3, 7)
+	# Fungsi untuk melakukan penelusuran DFS. Ini menggunakan
+	# DFSUtil() rekursif
+	def DFS(self, v):
 
-# Memulai DFS dari node 1
-print("Hasil DFS:")
-g.dfs(1)
+		# Buat himpunan untuk menyimpan node yang sudah dikunjungi
+		visited = set()
+
+		# Panggil fungsi bantu rekursif
+		# untuk mencetak penelusuran DFS
+		self.DFSUtil(v, visited)
+
+# Kode pengguna
+if __name__ == "__main__":
+	g = Graph()
+	g.addEdge(0, 1)
+	g.addEdge(0, 2)
+	g.addEdge(1, 2)
+	g.addEdge(2, 0)
+	g.addEdge(2, 3)
+	g.addEdge(3, 3)
+
+	print("Berikut adalah Penelusuran Depth First (dimulai dari node 2)")
+	
+	# Panggilan fungsi
+	g.DFS(2)
+
+# Kode ini disumbangkan oleh Neelam Yadav
+
 ```
+## Breadth First Search
+Breadth-first search (BFS) adalah sebuah algoritma untuk menelusuri atau mencari struktur data *tree* atau *graph*. Algoritma ini dimulai dari **root node** (atau beberapa node sembarang dari sebuah graf, kadang-kadang disebut sebagai **'search key'**), dan menjelajahi semua node tetangga pada kedalaman saat ini sebelum beralih ke node pada tingkat kedalaman berikutnya. Hal ini diimplementasikan dengan menggunakan sebuah **queue**.
 
-## Depth Limited Search
+#### Contoh:
+- **Question**
+Which solution would BFS find to move from node S to node G if run on the graph below? 
 
-### Pengertian
+![image](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/assets/103870239/86beb32b-4fa6-4b47-9de6-bde94dd1f248)
 
-Depth Limited Search (DLS) adalah variasi dari algoritma Depth-First Search (DFS) yang memiliki batasan kedalaman atau "kedalaman terbatas". DLS digunakan untuk menjelajahi atau mencari informasi dalam sebuah graf atau pohon dengan membatasi kedalaman maksimum yang akan dijelajahi dari node awal.
+- **Solution & Path**
+S -> ... -> G 
 
-### Prinsip Kerja
+![image](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/assets/103870239/e042d9fc-9efb-4eac-8c2f-11739dae9745)
 
-1. Mulai dari node awal (biasanya disebut sebagai node sumber).
-2. Jika node saat ini belum dikunjungi dan kedalaman belum mencapai batasan yang ditentukan, tandai sebagai sudah dikunjungi.
-3. Jelajahi semua tetangga yang belum dikunjungi dari node saat ini dengan kedalaman yang lebih dalam (kedalaman saat ini + 1).
-4. Ulangi langkah 2 dan 3 untuk setiap tetangga.
-5. Jika tidak ada lagi tetangga yang belum dikunjungi atau kedalaman mencapai batasan, mundur ke node sebelumnya.
+#### Kode BFS dalam Python3
+```python3
+from collections import defaultdict, deque
 
-### Kelebihan dan Kekurangan
+# Kelas untuk merepresentasikan sebuah graf menggunakan daftar kejadian
 
-******************Kelebihan******************
-
-- DLS memungkinkan Anda untuk mengendalikan kedalaman pencarian, yang bermanfaat jika Anda hanya tertarik pada solusi dalam radius tertentu dari node awal.
-- DLS lebih efisien dalam penggunaan memori dibandingkan dengan BFS karena hanya memerlukan penyimpanan untuk jalur yang sedang dijelajahi.
-- Implementasi DLS cukup sederhana dan mirip dengan DFS.
-
-******Kekurangan******
-
-- Jika kedalaman yang ditentukan terlalu kecil, DLS mungkin tidak menemukan solusi bahkan jika solusi ada dalam graf.
-- Seperti DFS, DLS juga tidak menjamin menemukan jalur terpendek ke solusi jika graf memiliki bobot pada edge.
-
-### Penerapan dalam code
-
-```python
 class Graph:
-    def __init__(self):
-        self.graph = {}
+	def __init__(self):
+		self.adjList = defaultdict(list)
 
-    def add_edge(self, node, neighbor):
-        if node in self.graph:
-            self.graph[node].append(neighbor)
-        else:
-            self.graph[node] = [neighbor]
+	# Fungsi untuk menambahkan tepi ke graf
+	def addEdge(self, u, v):
+		self.adjList[u].append(v)
 
-    def dls(self, start_node, goal, max_depth):
-        visited = set()
+	# Fungsi untuk melakukan penelusuran Breadth First Search pada graf yang direpresentasikan menggunakan daftar kejadian
+	def bfs(self, startNode):
+		# Buat antrian untuk BFS
+		queue = deque()
+		visited = [False] * (max(self.adjList.keys()) + 1)
 
-        def dls_recursive(node, depth):
-            if depth > max_depth:
-                return False
+		# Tandai simpul saat ini sebagai sudah dikunjungi dan masukkan ke antrian
+		visited[startNode] = True
+		queue.append(startNode)
 
-            if node == goal:
-                return True
+		# Iterasi atas antrian
+		while queue:
+			# Ambil simpul dari antrian dan cetak
+			currentNode = queue.popleft()
+			print(currentNode, end=" ")
 
-            if node not in visited:
-                visited.add(node)
-                print(node, end=' ')
+			# Dapatkan semua simpul tetangga dari simpul yang diambil dari antrian
+			# Jika tetangga belum dikunjungi, tandai sebagai sudah dikunjungi dan masukkan ke antrian
+			for neighbor in self.adjList[currentNode]:
+				if not visited[neighbor]:
+					visited[neighbor] = True
+					queue.append(neighbor)
 
-                if node in self.graph:
-                    for neighbor in self.graph[node]:
-                        if dls_recursive(neighbor, depth + 1):
-                            return True
 
-            return False
+# Buat sebuah graf
+graph = Graph()
 
-        if dls_recursive(start_node, 0):
-            print("\nSolusi ditemukan!")
-        else:
-            print("\nSolusi tidak ditemukan.")
+# Tambahkan tepi-tepi ke graf
+graph.addEdge(0, 1)
+graph.addEdge(0, 2)
+graph.addEdge(1, 3)
+graph.addEdge(1, 4)
+graph.addEdge(2, 4)
 
-# Membuat objek graf
-g = Graph()
+# Lakukan penelusuran BFS dimulai dari simpul 0
+print("Penelusuran Breadth First dimulai dari simpul 0:", end=" ")
+graph.bfs(0)
+```
+## Uniform Cost Search
+UCS berbeda dengan BFS dan DFS karena di sini **cost**   ikut berperan. Dengan kata lain, melintasi sisi yang berbeda mungkin tidak memiliki cost yang sama. Tujuannya adalah untuk menemukan jalur dengan jumlah cost kumulatif yang paling kecil. 
 
-# Menambahkan edge-edge ke graf
-g.add_edge(1, 2)
-g.add_edge(1, 3)
-g.add_edge(2, 4)
-g.add_edge(2, 5)
-g.add_edge(3, 6)
-g.add_edge(3, 7)
-
-# Memulai DLS dari node 1 dengan batasan kedalaman 2
-print("Hasil DLS:")
-g.dls(1, 6, 2)
+Biaya dari sebuah node didefinisikan sebagai: 
+```
+cost(node) = biaya kumulatif dari semua node dari root
+cost(root) = 0
 ```
 
-## Iterative Deepening Search
+#### Contoh:
+- **Question**
+Which solution would UCS find to move from node S to node G if run on the graph below? 
 
-### Pengertian
+![image](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/assets/103870239/16d97244-bf81-420d-9e68-70ed2da6ec24)
 
-Iterative Deepening Search (IDS) adalah algoritma pencarian yang menggabungkan ide dari Breadth-First Search (BFS) dan Depth-First Search (DFS) dengan mengulangi pencarian dalam kedalaman terbatas secara bertahap. IDS dimulai dengan batasan kedalaman 1, kemudian meningkatkan batasan kedalaman secara iteratif hingga mencapai solusi atau melampaui kedalaman maksimum yang ditentukan.
+- **Path & Cost**
+S -> ... -> G 
 
-IDS berusaha mencari solusi dengan batasan kedalaman yang meningkat secara bertahap, sehingga menggabungkan keuntungan dari BFS (menemukan solusi dengan kedalaman minimum) dan DFS (penggunaan memori yang lebih efisien).
+![image](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/assets/103870239/3103d267-4ffc-4d93-9a2c-702c5dfb8d3a)
 
-### Prinsip Kerja
+#### Kode UFS dalam Python3
+```python3
+# Python3 implementation of above approach
 
-1. Mulai dengan batasan kedalaman 1.
-2. Jalankan Depth-First Search (DFS) dengan batasan kedalaman yang ditentukan.
-3. Jika solusi ditemukan, selesaikan pencarian dan kembalikan solusi.
-4. Jika solusi tidak ditemukan, tingkatkan batasan kedalaman dan ulangi langkah 2 dan 3.
-5. Ulangi langkah 4 hingga batasan kedalaman mencapai nilai maksimum.
+# returns the minimum cost in a vector( if
+# there are multiple goal states)
+def uniform_cost_search(goal, start):
+	
+	# minimum cost upto
+	# goal state from starting
+	global graph,cost
+	answer = []
 
-### Kelebihan dan kekurangan
+	# create a priority queue
+	queue = []
 
-******************Kelebihan******************
+	# set the answer vector to max value
+	for i in range(len(goal)):
+		answer.append(10**8)
 
-- IDS menggunakan memori dengan baik karena hanya menyimpan node yang terkait dengan kedalaman tertentu pada satu waktu.
-- Implementasi IDS relatif sederhana dan mirip dengan Depth-First Search (DFS).
+	# insert the starting index
+	queue.append([0, start])
 
-********************Kekurangan********************
+	# map to store visited node
+	visited = {}
 
-- IDS bisa memakan waktu eksekusi yang lebih lama dibandingkan dengan algoritma lain jika batasan kedalaman maksimum yang dibutuhkan tinggi.
+	# count
+	count = 0
 
-### Penerapan dalam code
+	# while the queue is not empty
+	while (len(queue) > 0):
 
-```python
-class Graph:
-    def __init__(self):
-        self.graph = {}
+		# get the top element of the
+		queue = sorted(queue)
+		p = queue[-1]
 
-    def add_edge(self, node, neighbor):
-        if node in self.graph:
-            self.graph[node].append(neighbor)
-        else:
-            self.graph[node] = [neighbor]
+		# pop the element
+		del queue[-1]
 
-    def dls(self, start_node, goal, max_depth):
-        visited = set()
+		# get the original value
+		p[0] *= -1
 
-        def dls_recursive(node, depth):
-            if depth > max_depth:
-                return False
+		# check if the element is part of
+		# the goal list
+		if (p[1] in goal):
 
-            if node == goal:
-                return True
+			# get the position
+			index = goal.index(p[1])
 
-            if node not in visited:
-                visited.add(node)
-                print(node, end=' ')
+			# if a new goal is reached
+			if (answer[index] == 10**8):
+				count += 1
 
-                if node in self.graph:
-                    for neighbor in self.graph[node]:
-                        if dls_recursive(neighbor, depth + 1):
-                            return True
+			# if the cost is less
+			if (answer[index] > p[0]):
+				answer[index] = p[0]
 
-            return False
+			# pop the element
+			del queue[-1]
 
-        if dls_recursive(start_node, 0):
-            print("\nSolusi ditemukan pada kedalaman", max_depth)
-            return True
-        else:
-            return False
+			queue = sorted(queue)
+			if (count == len(goal)):
+				return answer
 
-    def ids(self, start_node, goal, max_depth):
-        for depth in range(max_depth + 1):
-            print("Kedalaman pencarian:", depth)
-            if self.dls(start_node, goal, depth):
-                return True
-        return False
+		# check for the non visited nodes
+		# which are adjacent to present node
+		if (p[1] not in visited):
+			for i in range(len(graph[p[1]])):
 
-# Membuat objek graf
-g = Graph()
+				# value is multiplied by -1 so that
+				# least priority is at the top
+				queue.append( [(p[0] + cost[(p[1], graph[p[1]][i])])* -1, graph[p[1]][i]])
 
-# Menambahkan edge-edge ke graf
-g.add_edge(1, 2)
-g.add_edge(1, 3)
-g.add_edge(2, 4)
-g.add_edge(2, 5)
-g.add_edge(3, 6)
-g.add_edge(3, 7)
+		# mark as visited
+		visited[p[1]] = 1
 
-# Memulai IDS dari node 1 dengan batasan kedalaman maksimum 3
-print("Hasil IDS:")
-if not g.ids(1, 6, 3):
-    print("Solusi tidak ditemukan.")
+	return answer
+
+# main function
+if __name__ == '__main__':
+	
+	# create the graph
+	graph,cost = [[] for i in range(8)],{}
+
+	# add edge
+	graph[0].append(1)
+	graph[0].append(3)
+	graph[3].append(1)
+	graph[3].append(6)
+	graph[3].append(4)
+	graph[1].append(6)
+	graph[4].append(2)
+	graph[4].append(5)
+	graph[2].append(1)
+	graph[5].append(2)
+	graph[5].append(6)
+	graph[6].append(4)
+
+	# add the cost
+	cost[(0, 1)] = 2
+	cost[(0, 3)] = 5
+	cost[(1, 6)] = 1
+	cost[(3, 1)] = 5
+	cost[(3, 6)] = 6
+	cost[(3, 4)] = 2
+	cost[(2, 1)] = 4
+	cost[(4, 2)] = 4
+	cost[(4, 5)] = 3
+	cost[(5, 2)] = 6
+	cost[(5, 6)] = 3
+	cost[(6, 4)] = 7
+
+	# goal state
+	goal = []
+
+	# set the goal
+	# there can be multiple goal states
+	goal.append(6)
+
+	# get the answer
+	answer = uniform_cost_search(goal, 0)
+
+	# print the answer
+	print("Minimum cost from 0 to 6 is = ",answer[0])
+
+# This code is contributed by mohit kumar 29
+
 ```
 
-# Informed Search
+# Informed Search Algorithms
+Di sini, algoritme memiliki informasi tentang **goal state**, yang membantu dalam pencarian yang lebih efisien. Informasi ini diperoleh dengan sesuatu yang disebut **heuristic**. 
 
-Informed search atau pencarian berinformasi adalah jenis algoritma pencarian yang menggunakan pengetahuan tambahan atau heuristik untuk mengarahkan pencarian menuju solusi yang mungkin lebih efisien. Dalam informed search, algoritma memiliki pemahaman tentang situasi saat ini dan mencoba untuk membuat keputusan yang lebih cerdas berdasarkan informasi tersebut. Ini berbeda dengan uninformed search (pencarian tanpa informasi) yang hanya menjelajahi ruang pencarian tanpa mempertimbangkan informasi tambahan.
+Pada bagian ini, kita akan membahas algoritma pencarian berikut ini. 
+1. Greedy Search
+2. A* Tree Search
+3. A* Graph Search
 
-**Studi Kasus: Pencarian Jalur Terpendek dalam Aplikasi Navigasi**
+#### Search Heuristic
+Dalam Informed Search Algorithms, heuristik adalah sebuah fungsi yang memperkirakan seberapa dekat suatu keadaan dengan keadaan tujuan. 
 
-**Deskripsi**: Anda adalah seorang pengembang di perusahaan aplikasi navigasi yang ingin mengembangkan sistem navigasi untuk membantu pengguna menemukan jalur terpendek antara dua lokasi di dalam kota. Aplikasi Anda memiliki peta jalan kota yang mencakup rute-rute dan informasi lalu lintas aktual.
-
-## Pengertian Heuristik
-
-Heuristik adalah sebuah fungsi atau aturan yang digunakan untuk memberikan perkiraan seberapa baik atau seberapa dekatnya suatu tindakan atau keadaan dalam pencarian menuju solusi yang diharapkan. Heuristik digunakan untuk memberikan panduan atau perkiraan tentang tindakan apa yang mungkin lebih baik atau lebih mungkin mengarah ke solusi. Namun, perlu dicatat bahwa dalam algoritma pencarian, heuristik sering kali lebih terkait dengan informed search daripada sorting (pengurutan) karena sorting lebih berkaitan dengan pengurutan elemen daripada pencarian elemen dalam sebuah set data. 
-
-Bagaimana heuristik bisa diterapkan dalam algoritma pencarian:
-
-- ****************************************Pengetahuan Domain:**************************************** Heuristik dalam algoritma pencarian sering kali didasarkan pada pengetahuan yang dimiliki tentang domain masalah. Misalnya, jika Anda mencari jalur terpendek dalam peta kota, pengetahuan tentang jarak antara lokasi-lokasi dan lalu lintas aktual dapat menjadi bagian dari heuristik.
-- ************************Perkiraan Biaya:************************ Heuristik sering digunakan untuk menghitung perkiraan biaya atau jarak yang tersisa menuju solusi. Misalnya, dalam algoritma A* Search, sebuah heuristik digunakan untuk menghitung perkiraan biaya terpendek yang tersisa dari simpul saat ini ke tujuan.
-- ******************************************Penilaian Prioritas:****************************************** Heuristik membantu algoritma memprioritaskan tindakan atau keadaan dalam pencarian. Tindakan atau keadaan yang memiliki perkiraan biaya atau nilai heuristik yang lebih rendah sering kali dieksplorasi lebih awal.
-- **********************Solusi Suboptimal:********************** Heuristik bisa menghasilkan solusi yang suboptimal. Ini artinya, heuristik mungkin tidak memberikan solusi yang optimal, tetapi akan memberikan solusi yang cukup baik dan lebih cepat ditemukan daripada mencari semua kemungkinan tindakan.
-
-## A*
-
-### Pengertian
-
-A* (A-star) adalah algoritma pencarian berinformasi yang digunakan untuk menemukan jalur terpendek dari satu titik ke titik lain dalam graf berbobot, seperti peta jalan. Algoritma ini memadukan pencarian dengan menggunakan biaya sejauh ini (cost-so-far) dan estimasi biaya tersisa (heuristik) untuk mengambil keputusan yang cerdas dalam pemilihan simpul berikutnya untuk dieksplorasi.
-
-### Prinsip Kerja
-
-1. Setiap simpul dalam graf memiliki dua biaya yang relevan:
-    - **g(n)**: Biaya sejauh ini untuk mencapai simpul tersebut dari titik awal.
-    - **h(n)**: Estimasi biaya tersisa (heuristik) dari simpul tersebut ke titik tujuan.
-2. A* menghitung nilai fungsi evaluasi **f(n) = g(n) + h(n)** untuk setiap simpul yang sedang dipertimbangkan.
-3. Algoritma A* memprioritaskan simpul dengan nilai **f(n)** yang lebih rendah. Ini berarti simpul dengan perkiraan biaya total yang lebih rendah akan dieksplorasi lebih awal.
-4. A* secara iteratif memilih simpul dengan **f(n)** terendah untuk dieksplorasi. Jika simpul tersebut adalah solusi, pencarian selesai. Jika tidak, algoritma melanjutkan dengan mengeksplorasi simpul-simpul lain.
-5. Pencarian dilanjutkan hingga solusi ditemukan atau tidak ada simpul yang tersisa untuk dieksplorasi.
-
-![A](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/A.png)
-
-### Kelebihan dan Kelemahan
-
-******************Kelebihan******************
-
-- A* dapat bekerja efisien dalam banyak kasus dengan menghindari eksplorasi simpul yang tidak relevan.
-- A* dapat digunakan dalam berbagai aplikasi, termasuk pencarian jalur, permainan, dan perencanaan.
-
-******************Kelemahan******************
-
-- Kinerja A* sangat bergantung pada kualitas heuristik yang digunakan. Heuristik yang buruk dapat menghasilkan pencarian yang lambat atau tidak optimal
-- Algoritma ini memerlukan penyimpanan informasi tentang simpul-simpul yang belum selesai dieksplorasi, yang dapat memakan banyak memori dalam pencarian yang panjang atau dalam graf besar
-
-****************************************Penerapan dalam code****************************************
-
-```python
-import heapq
-
-def astar(graph, start, goal):
-    open_list = []
-    heapq.heappush(open_list, (0, start))
-    came_from = {}
-    g_score = {node: float('inf') for node in graph}
-    g_score[start] = 0
-    f_score = {node: float('inf') for node in graph}
-    f_score[start] = heuristic(start, goal)
-
-    while open_list:
-        _, current = heapq.heappop(open_list)
-
-        if current == goal:
-            return reconstruct_path(came_from, current)
-
-        for neighbor in graph[current]:
-            tentative_g_score = g_score[current] + graph[current][neighbor]
-            if tentative_g_score < g_score[neighbor]:
-                came_from[neighbor] = current
-                g_score[neighbor] = tentative_g_score
-                f_score[neighbor] = g_score[neighbor] + heuristic(neighbor, goal)
-                heapq.heappush(open_list, (f_score[neighbor], neighbor))
-
-    return None
-
-def heuristic(node, goal):
-    # Implement your heuristic function here
-    pass
-
-def reconstruct_path(came_from, current):
-    path = [current]
-    while current in came_from:
-        current = came_from[current]
-        path.append(current)
-    path.reverse()
-    return path
-
-# Contoh penggunaan
-graph = {
-    'A': {'B': 1, 'C': 4},
-    'B': {'A': 1, 'D': 3, 'E': 2},
-    'C': {'A': 4, 'F': 5},
-    'D': {'B': 3, 'G': 7},
-    'E': {'B': 2, 'H': 6},
-    'F': {'C': 5, 'I': 8},
-    'G': {'D': 7},
-    'H': {'E': 6, 'I': 9},
-    'I': {'F': 8, 'H': 9}
-}
-
-start_node = 'A'
-goal_node = 'I'
-
-path = astar(graph, start_node, goal_node)
-if path:
-    print("Jalur terpendek:", path)
-else:
-    print("Tidak ada jalur yang ditemukan.")
-```
+Sebagai contoh - jarak Bali-SBY, jarak LDR, dll. **(Semakin jauh jaraknya, semakin dekat tujuannya)** Beberapa Heuristik yang berbeda digunakan dalam  algoritme informasi yang dibahas di modul ini. 
 
 ## Greedy Search
+Dalam Greedy Search, kita memperluas node  yang paling dekat dengan goal node. "Kedekatan" ini diestimasi oleh sebuah heuristik h(x). 
 
-### Pengertian
-
-Greedy Search adalah jenis algoritma pencarian yang memilih simpul berikutnya berdasarkan kriteria yang tampaknya paling menguntungkan pada saat itu. Algoritma ini tidak mempertimbangkan solusi akhir atau jarak total yang sebenarnya, tetapi hanya memaksimalkan keuntungan segera di setiap langkah. Oleh karena itu, Greedy Search sering digunakan dalam masalah optimisasi yang memerlukan pengambilan keputusan segera.
-
-### Prinsip Kerja
-
-1. Algoritma dimulai dari simpul awal dan memilih simpul tetangga yang memiliki nilai heuristik atau skor paling tinggi. Skor ini mewakili seberapa baik simpul tersebut dalam mencapai tujuan.
-2. Pencarian dilanjutkan dari simpul yang terpilih ke simpul tetangga dengan skor tertinggi, tanpa memperhatikan solusi akhir atau jarak total yang sebenarnya.
-3. Proses ini berulang sampai pencarian mencapai simpul tujuan atau tidak ada simpul tetangga yang lebih menguntungkan yang tersisa untuk dieksplorasi.
-4. Greedy Search berfokus pada memaksimalkan kriteria lokal tanpa mempertimbangkan konsekuensi jangka panjang atau solusi global.
-
-**********************Contoh Case**********************
-
-Temukan jalur dari S ke G menggunakan pencarian Greedy (Greedy Search). Nilai heuristik h dari setiap simpul ada di bawah nama simpul tersebut.
-
-![GreedyS](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/GreedyS.png)
-
-**Solusi**
-
-1. Dimulai dari S, kita dapat melanjutkan ke A (h = 9) atau D (h = 5). Kita memilih D, karena memiliki biaya heuristik yang lebih rendah. 
-2. Sekarang, dari D, kita dapat beralih ke B (h = 4) atau E (h = 3). Kita memilih E dengan biaya heuristik yang lebih rendah.
-3. Akhirnya, dari E, kita pergi ke G (h = 0). Seluruh perjalanan ini ditampilkan dalam pohon pencarian di bawah ini, dalam warna biru.
-
-### Kelebihan dan Kekurangan
-
-******************Kelebihan******************
-
-- Algoritma yang sangat cepat, sehingga cocok untuk aplikasi di mana kecepatan sangat penting.
-- Memerlukan hanya sedikit memori, sehingga cocok untuk aplikasi yang memiliki keterbatasan memori.
-- Dapat disesuaikan dengan berbagai jenis masalah dan dapat dengan mudah diperluas untuk masalah yang lebih kompleks.
-
-******************Kelemahan******************
-
-- Karena hanya mempertimbangkan kriteria lokal, Greedy Search tidak menjamin solusi optimal. Algoritma ini dapat terjebak dalam minimum lokal yang tidak mengarah ke solusi terbaik secara global.
-- Algoritma ini tidak tahan terhadap perubahan dalam lingkungan atau masalah, karena hanya berfokus pada keuntungan segera.
-- Bukanlah algoritma yang lengkap, yang berarti bahwa tidak selalu menjamin menemukan solusi jika solusi tersebut ada. Hal ini dapat terjadi jika algoritma terjebak dalam siklus atau jika ruang pencarian terlalu kompleks.
-
-### Penerapan dalam code
-```python
-def greedy_search(graph, start, goal, heuristic):
-    current = start
-    path = [current]
-    
-    while current != goal:
-        neighbors = graph[current]
-        if not neighbors:
-            return None  # Tidak ada jalur yang ditemukan
-        
-        best_neighbor = min(neighbors, key=lambda neighbor: heuristic(neighbor, goal))
-        
-        path.append(best_neighbor)
-        current = best_neighbor
-    
-    return path
-
-# Contoh penggunaan
-graph = {
-    'A': ['B', 'C'],
-    'B': ['D', 'E'],
-    'C': ['F'],
-    'D': [],
-    'E': ['H'],
-    'F': ['I'],
-    'H': ['I'],
-    'I': []
-}
-
-start_node = 'A'
-goal_node = 'I'
-
-# Heuristik: Jumlah simpul yang tersisa menuju goal
-def heuristic(node, goal):
-    return len(graph) - ord(node) + len(graph) - ord(goal)
-
-path = greedy_search(graph, start_node, goal_node, heuristic)
-if path:
-    print("Jalur terbaik:", path)
-else:
-    print("Tidak ada jalur yang ditemukan.")
+```
+Heuristik: Sebuah heuristik h didefinisikan sebagai- 
+h(x) = Perkiraan jarak node x dari node tujuan. 
+Semakin rendah nilai h(x), semakin dekat node tersebut dari tujuan. 
 ```
 
-## Best First Search
+#### Strategy
+Perluas node yang paling dekat dengan goal state, yaitu perluas node dengan nilai h yang lebih rendah.
 
-### Pengertian
+#### Contoh:
+- **Question**
+Find the path from S to G using greedy search. The heuristic values h of each node below the name of the node 
 
-Best-First Search (BFS) adalah algoritma pencarian yang mengambil pendekatan heuristik untuk menentukan jalur terbaik dalam ruang pencarian. Algoritma ini memprioritaskan simpul yang menurut heuristik dianggap "paling baik" atau "paling berpotensi" untuk mencapai tujuan, tanpa mempertimbangkan biaya sejauh ini atau biaya akumulatif yang sebenarnya. Ini membuat BFS sangat efisien dalam menemukan jalur yang mungkin baik dalam masalah pencarian yang besar atau kompleks.
+![image](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/assets/103870239/c8b3bebd-4ec6-4964-bca0-b3e0b8ef60f1)
 
-### Prinsip Kerja
+- **Solution & Path**
+S -> ... -> G 
 
-1. Setiap simpul dalam graf memiliki nilai heuristik yang menggambarkan seberapa baik simpul tersebut sebagai kandidat untuk mencapai tujuan. Semakin kecil nilai heuristik, semakin baik simpul tersebut dianggap.
-2. BFS memulai pencarian dari simpul awal dan memilih simpul dengan nilai heuristik terendah sebagai simpul berikutnya yang akan dieksplorasi.
-3. Pencarian dilanjutkan dari simpul yang terpilih ke simpul-simpul tetangga dengan memprioritaskan yang memiliki nilai heuristik terendah.
-4. Proses ini terus berlanjut hingga pencarian mencapai simpul tujuan atau tidak ada simpul yang tersisa untuk dieksplorasi.
-5. BFS dapat berhenti ketika simpul tujuan pertama kali ditemukan, tetapi ini mungkin bukan solusi optimal.
+![image](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/assets/103870239/da9c9db2-521f-43af-863e-6e1623b518a9)
 
-![BestFS](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/blob/main/modul_1/images/BestFS.png)
+#### Advantage: 
+Bekerja dengan baik dengan masalah pencarian informasi, dengan lebih sedikit langkah untuk mencapai tujuan.
+#### Disadvantage: 
+Dapat berubah menjadi DFS yang tidak terarah dalam kasus terburuk. 
 
-**Contoh Study Case**
+#### Kode Greedy Search dalam Pyhton3
+```python3
+from queue import PriorityQueue
 
-Kami memulai dari sumber "S" dan mencari tujuan "I" menggunakan biaya yang diberikan dan algoritma Best First Search.
-
-Awalnya, antrian prioritas (pq) berisi "S".
-
-Kami menghapus "S" dari pq dan memproses tetangga-tetangga yang belum dikunjungi dari "S" untuk dimasukkan ke dalam pq.
-
-pq sekarang berisi {A, C, B} (C ditempatkan sebelum B karena C memiliki biaya yang lebih rendah).
-
-Kami menghapus "A" dari pq dan memproses tetangga-tetangga yang belum dikunjungi dari "A" untuk dimasukkan ke dalam pq.
-
-pq sekarang berisi {C, B, E, D}
-
-Kami menghapus "C" dari pq dan memproses tetangga-tetangga yang belum dikunjungi dari "C" untuk dimasukkan ke dalam pq.
-
-pq sekarang berisi {B, H, E, D}
-
-Kami menghapus "B" dari pq dan memproses tetangga-tetangga yang belum dikunjungi dari "B" untuk dimasukkan ke dalam pq.
-
-pq sekarang berisi {H, E, D, F, G}
-
-Kami menghapus "H" dari pq. Karena tujuan kami "I" adalah tetangga dari "H", kami kembali dan telah menemukan solusi.
-
-### Kelebihan dan Kekurangan
-
-******************Kelebihan******************
-
-- BFS dapat menemukan solusi dengan cepat karena selalu memprioritaskan simpul yang memiliki nilai heuristik terendah.
-- Algoritma ini efisien dalam mengeksplorasi ruang pencarian besar karena hanya fokus pada simpul yang memiliki nilai heuristik yang lebih rendah.
-
-******************Kelemahan******************
-
-- Karena hanya mempertimbangkan heuristik, BFS mungkin tidak menemukan solusi optimal jika heuristiknya tidak akurat atau jika simpul dengan nilai heuristik rendah tidak mengarah ke solusi terbaik.
-- Kinerja BFS sangat bergantung pada kualitas heuristik yang digunakan. Heuristik yang buruk atau tidak sesuai dengan masalah dapat menghasilkan solusi yang suboptimal atau bahkan menjebak algoritma dalam pencarian yang tidak berujung.
-
-### Penerapan dalam code
-
-```python
-import heapq
-
-def best_first_search(graph, start, goal, heuristic):
-    open_list = [(0, start)]
-    came_from = {}
+# Fungsi untuk algoritma Greedy Search
+def greedy_search(graph, start, goal):
+    frontier = PriorityQueue()  # Antrian prioritas untuk menyimpan simpul yang akan dieksplorasi
+    frontier.put(start, 0)  # Menambahkan simpul awal ke dalam antrian dengan nilai prioritas 0
+    explored = set()  # Set untuk menyimpan simpul yang sudah dieksplorasi
     
-    while open_list:
-        _, current = heapq.heappop(open_list)
+    while not frontier.empty():
+        current_node = frontier.get()  # Mengambil simpul dengan nilai prioritas terendah dari antrian
         
-        if current == goal:
-            return reconstruct_path(came_from, current)
+        if current_node == goal:
+            print("Simpul tujuan sudah ditemukan!")
+            return True  # Mengembalikan True jika simpul tujuan sudah ditemukan
         
-        for neighbor in graph[current]:
-            if neighbor not in came_from:
-                came_from[neighbor] = current
-                priority = heuristic(neighbor, goal)
-                heapq.heappush(open_list, (priority, neighbor))
-    
-    return None
+        explored.add(current_node)  # Menandai simpul saat ini sebagai sudah dieksplorasi
+        
+        for neighbor in graph[current_node]:
+            if neighbor not in explored:
+                priority = heuristic[neighbor]  # Menggunakan nilai heuristik untuk menentukan prioritas
+                frontier.put(neighbor, priority)  # Menambahkan simpul tetangga ke dalam antrian dengan nilai prioritas heuristik
+        
+    print("Simpul tujuan tidak ditemukan!")
+    return False  # Mengembalikan False jika simpul tujuan tidak ditemukan
 
-def reconstruct_path(came_from, current):
-    path = [current]
-    while current in came_from:
-        current = came_from[current]
-        path.append(current)
-    path.reverse()
-    return path
 
-# Contoh penggunaan
-graph = {
-    'A': ['B', 'C'],
-    'B': ['D', 'E'],
-    'C': ['F'],
-    'D': [],
-    'E': ['H'],
-    'F': ['I'],
-    'H': ['I'],
-    'I': []
+# Daftar heuristik untuk setiap simpul
+heuristic = {
+    'A': 9,
+    'B': 4,
+    'C': 2,
+    'D': 5,
+    'E': 3,
+    'S': 7,
+    'G': 0
 }
 
-start_node = 'A'
-goal_node = 'I'
+# Graf (dalam bentuk daftar kejadian)
+graph = {
+    'S': {'A', 'E'},
+    'A': {'B', 'C'},
+    'B': {'D'},
+    'C': {'G'},
+    'D': {'G'},
+    'E': {'D'}
+}
 
-# Heuristik: Jumlah simpul yang tersisa menuju goal
-def heuristic(node, goal):
-    return len(graph) - ord(node) + len(graph) - ord(goal)
+# Titik awal dan tujuan
+start_node = 'S'
+goal_node = 'G'
 
-path = best_first_search(graph, start_node, goal_node, heuristic)
-if path:
-    print("Jalur terbaik:", path)
-else:
-    print("Tidak ada jalur yang ditemukan.")
+# Panggil fungsi greedy search
+greedy_search(graph, start_node, goal_node)
+
 ```
 
-# Sources
+## A* Tree Search
+A* Tree Search, atau yang lebih dikenal dengan A* Search, menggabungkan kekuatan dari uniform-cost search and greedy search. Dalam pencarian ini, heuristiknya adalah penjumlahan cost dalam UCS, yang dilambangkan dengan g(x), dan biaya dalam greedy search, yang dilambangkan dengan h(x). Biaya yang dijumlahkan dilambangkan dengan f(x). 
 
+```
+Heuristik: Poin-poin berikut ini harus diperhatikan terkait heuristik dalam pencarian A*. 
+f(x) = g(x) + h(x) 
+
+Di sini, h(x) disebut forward cost dan merupakan estimasi dari jarak node saat ini dari node tujuan.
+Dan, g(x) disebut backward cost dan merupakan biaya kumulatif dari sebuah node dari root node.
+Pencarian A* adalah optimal hanya jika untuk semua node, biaya maju untuk sebuah node h(x) meremehkan biaya aktual h*(x) untuk mencapai tujuan. Sifat dari heuristik A* ini disebut dengan admissibility. 
+```
+
+#### Admissibility
+
+![image](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/assets/103870239/d9756db8-fbe6-4ed1-8e66-0de97538e7b7)
+
+#### Strategy: 
+Choose the node with the lowest f(x) value
+#### Contoh:
+- **Question**
+Find the path to reach from S to G using A* search. 
+
+![image](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/assets/103870239/acec4466-eaae-4b8e-9ef3-9bbe2d76a14d)
+
+
+- **Solution & Path**
+| Step | Path | h(x) | g(x) | f(x) |
+| ---- | ---- | ---- | ---- | ---- |
+|      |      |      |      |      |
+
+S -> ... -> G 
+
+#### Kode A* Tree Search dalam Python3
+```python3
+from queue import PriorityQueue
+
+# Fungsi untuk algoritma A* Tree Search
+def a_star_search(graph, start, goal, heuristic):
+    frontier = PriorityQueue()  # Antrian prioritas untuk menyimpan simpul yang akan dieksplorasi
+    frontier.put(start, 0)  # Menambahkan simpul awal ke dalam antrian dengan nilai prioritas 0
+    explored = set()  # Set untuk menyimpan simpul yang sudah dieksplorasi
+    
+    while not frontier.empty():
+        current_node = frontier.get()  # Mengambil simpul dengan nilai prioritas terendah dari antrian
+        
+        if current_node == goal:
+            print("Simpul tujuan sudah ditemukan!")
+            return True  # Mengembalikan True jika simpul tujuan sudah ditemukan
+        
+        explored.add(current_node)  # Menandai simpul saat ini sebagai sudah dieksplorasi
+        
+        for neighbor in graph[current_node]:
+            if neighbor not in explored:
+                priority = heuristic[neighbor] + graph[current_node][neighbor]  # Menambahkan nilai heuristik dan biaya langkah
+                frontier.put(neighbor, priority)  # Menambahkan simpul tetangga ke dalam antrian dengan nilai prioritas A*
+        
+    print("Simpul tujuan tidak ditemukan!")
+    return False  # Mengembalikan False jika simpul tujuan tidak ditemukan
+
+
+# Daftar heuristik untuk setiap simpul
+heuristic = {
+    'A': 9,
+    'B': 4,
+    'C': 2,
+    'D': 5,
+    'E': 3,
+    'S': 7,
+    'G': 0
+}
+
+# Graf (dalam bentuk daftar kejadian)
+graph = {
+    'S': {'A': 3, 'E': 2},
+    'A': {'B': 3, 'C': 4},
+    'B': {'D': 5},
+    'C': {'G': 7},
+    'D': {'G': 3},
+    'E': {'D': 6}
+}
+
+# Titik awal dan tujuan
+start_node = 'S'
+goal_node = 'G'
+
+# Panggil fungsi a_star_search
+a_star_search(graph, start_node, goal_node, heuristic)
+
+```
+
+# A* Graph Search:
+- A* tree search bekerja dengan baik, kecuali bahwa ia membutuhkan waktu untuk menjelajahi kembali cabang-cabang yang telah dijelajahi. Dengan kata lain, jika node yang sama telah diperluas dua kali di cabang-cabang yang berbeda dari pohon pencarian, pencarian A* dapat menjelajahi kedua cabang tersebut, sehingga membuang-buang waktu
+- A* Graph Search, atau secara sederhana Pencarian Graf, menghilangkan batasan ini dengan menambahkan aturan ini: **do not expand the same node more than once.**
+- Heuristik. Pencarian graf adalah optimal hanya ketika biaya maju (forward cost) antara dua nodeberurutan A dan B, yang diberikan oleh h(A) - h (B), kurang dari atau sama dengan biaya mundur (backward cost) antara dua node tersebut g(A -> B). Sifat dari heuristik pencarian graf ini disebut **konsistensi**. 
+
+#### Consistency:
+
+![image](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/assets/103870239/42f57d60-b1c6-4668-8619-61daea34364c)
+
+#### Contoh:
+- **Question**
+Use graph searches to find paths from S to G in the following graph. 
+
+![image](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/assets/103870239/6c88089f-fb57-4f1f-a0b2-94aeece035aa)
+
+- **Solution & Path**
+
+![image](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/assets/103870239/51f27854-4561-400c-ae21-a10d3cca5b5b)
+
+#### Kode A* Graph Search dalam Python3
+```python3
+from queue import PriorityQueue
+
+# Fungsi untuk algoritma A* Graph Search
+def a_star_search(graph, start, goal, heuristic):
+    frontier = PriorityQueue()  # Antrian prioritas untuk menyimpan simpul yang akan dieksplorasi
+    frontier.put((0, start))  # Menambahkan simpul awal ke dalam antrian dengan nilai prioritas 0
+    explored = set()  # Set untuk menyimpan simpul yang sudah dieksplorasi
+    
+    while not frontier.empty():
+        _, current_node = frontier.get()  # Mengambil simpul dengan nilai prioritas terendah dari antrian
+        
+        if current_node == goal:
+            print("Simpul tujuan sudah ditemukan!")
+            return True  # Mengembalikan True jika simpul tujuan sudah ditemukan
+        
+        explored.add(current_node)  # Menandai simpul saat ini sebagai sudah dieksplorasi
+        
+        for neighbor in graph[current_node]:
+            cost = graph[current_node][neighbor]  # Biaya langkah dari simpul saat ini ke tetangga
+            heuristic_cost = heuristic[neighbor]  # Nilai heuristik dari tetangga
+            total_cost = cost + heuristic_cost  # Total biaya yang diperlukan untuk mencapai tetangga
+            if neighbor not in explored:
+                frontier.put((total_cost, neighbor))  # Menambahkan simpul tetangga ke dalam antrian dengan nilai prioritas total_cost
+        
+    print("Simpul tujuan tidak ditemukan!")
+    return False  # Mengembalikan False jika simpul tujuan tidak ditemukan
+
+
+# Daftar heuristik untuk setiap simpul
+heuristic = {
+    'A': 9,
+    'B': 4,
+    'C': 2,
+    'D': 5,
+    'E': 3,
+    'S': 7,
+    'G': 0
+}
+
+# Graf (dalam bentuk daftar kejadian)
+graph = {
+    'S': {'A': 3, 'E': 2},
+    'A': {'B': 3, 'C': 4},
+    'B': {'D': 5},
+    'C': {'G': 7},
+    'D': {'G': 3},
+    'E': {'D': 6}
+}
+
+# Titik awal dan tujuan
+start_node = 'S'
+goal_node = 'G'
+
+# Panggil fungsi a_star_search
+a_star_search(graph, start_node, goal_node, heuristic)
+
+```
+
+
+# Source
+- https://www.geeksforgeeks.org/search-algorithms-in-ai/
+- https://www.geeksforgeeks.org/depth-first-search-or-dfs-for-a-graph/
 - https://www.geeksforgeeks.org/breadth-first-search-or-bfs-for-a-graph/
+- https://www.geeksforgeeks.org/uniform-cost-search-dijkstra-for-large-graphs/
+- https://www.geeksforgeeks.org/difference-between-informed-and-uninformed-search-in-ai/
+- https://www.geeksforgeeks.org/a-search-algorithm/
+
+
+
+
