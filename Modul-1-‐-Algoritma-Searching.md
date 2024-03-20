@@ -1,6 +1,6 @@
 # Modul 1 - Algoritma Searching
 
-**Authors**
+**Author**
 
 [@sulthanrafliansyah](https://www.github.com/sulthanraflyy)
 
