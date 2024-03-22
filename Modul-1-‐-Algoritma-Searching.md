@@ -142,55 +142,35 @@ S -> ... -> G
 
 #### Kode BFS dalam Python3
 ```python3
-from collections import defaultdict, deque
-
-# Kelas untuk merepresentasikan sebuah graf menggunakan daftar kejadian
-
-class Graph:
-	def __init__(self):
-		self.adjList = defaultdict(list)
-
-	# Fungsi untuk menambahkan tepi ke graf
-	def addEdge(self, u, v):
-		self.adjList[u].append(v)
-
-	# Fungsi untuk melakukan penelusuran Breadth First Search pada graf yang direpresentasikan menggunakan daftar kejadian
-	def bfs(self, startNode):
-		# Buat antrian untuk BFS
-		queue = deque()
-		visited = [False] * (max(self.adjList.keys()) + 1)
-
-		# Tandai simpul saat ini sebagai sudah dikunjungi dan masukkan ke antrian
-		visited[startNode] = True
-		queue.append(startNode)
-
-		# Iterasi atas antrian
-		while queue:
-			# Ambil simpul dari antrian dan cetak
-			currentNode = queue.popleft()
-			print(currentNode, end=" ")
-
-			# Dapatkan semua simpul tetangga dari simpul yang diambil dari antrian
-			# Jika tetangga belum dikunjungi, tandai sebagai sudah dikunjungi dan masukkan ke antrian
-			for neighbor in self.adjList[currentNode]:
-				if not visited[neighbor]:
-					visited[neighbor] = True
-					queue.append(neighbor)
+# BFS algorithm in Python
 
 
-# Buat sebuah graf
-graph = Graph()
+import collections
 
-# Tambahkan tepi-tepi ke graf
-graph.addEdge(0, 1)
-graph.addEdge(0, 2)
-graph.addEdge(1, 3)
-graph.addEdge(1, 4)
-graph.addEdge(2, 4)
+# BFS algorithm
+def bfs(graph, root):
 
-# Lakukan penelusuran BFS dimulai dari simpul 0
-print("Penelusuran Breadth First dimulai dari simpul 0:", end=" ")
-graph.bfs(0)
+    visited, queue = set(), collections.deque([root])
+    visited.add(root)
+
+    while queue:
+
+        # Dequeue a vertex from queue
+        vertex = queue.popleft()
+        print(str(vertex) + " ", end="")
+
+        # If not visited, mark it as visited, and
+        # enqueue it
+        for neighbour in graph[vertex]:
+            if neighbour not in visited:
+                visited.add(neighbour)
+                queue.append(neighbour)
+
+
+if __name__ == '__main__':
+    graph = {0: [1, 2], 1: [2], 2: [3], 3: [1, 2]}
+    print("Following is Breadth First Traversal: ")
+    bfs(graph, 0)
 ```
 ## Uniform Cost Search
 UCS berbeda dengan BFS dan DFS karena di sini **cost**   ikut berperan. Dengan kata lain, melintasi sisi yang berbeda mungkin tidak memiliki cost yang sama. Tujuannya adalah untuk menemukan jalur dengan jumlah cost kumulatif yang paling kecil. 
