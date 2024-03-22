@@ -424,6 +424,7 @@ greedy_search(graph, start_node, goal_node)
 A* Search adalah salah satu jenis searching algorithm yang menggabungkan dua strategi pencarian: uniform-cost search dan greedy search. Dalam A* Search, kita menggunakan rumus f(x) untuk menentukan node mana yang harus dikunjungi selanjutnya. Rumus f(x) terdiri dari dua bagian:
 * g(x): Biaya yang sudah kita keluarkan untuk mencapai node saat ini dari node awal. Ini seperti jarak yang sudah kita tempuh.
 * h(x): Perkiraan biaya yang masih harus kita keluarkan untuk mencapai node tujuan dari node saat ini. Ini seperti perkiraan jarak yang tersisa untuk sampai ke tujuan.
+
 Dengan menjumlahkan g(x) dan h(x), kita mendapatkan f(x). Node dengan nilai f(x) terkecil akan dipilih untuk dikunjungi selanjutnya.
 
 Agar A* Search menemukan solusi optimal (jalur terbaik), perkiraan biaya h(x) harus selalu lebih kecil atau sama dengan biaya sebenarnya. Dengan kata lain, kita harus sedikit meremehkan jarak yang tersisa agar tidak terlalu optimis. Sifat ini disebut "admissibility".
