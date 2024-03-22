@@ -440,10 +440,12 @@ Choose the node with the lowest f(x) value
 - **Question**
 Find the path to reach from S to G using A* search. 
 
-![image](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/assets/103870239/acec4466-eaae-4b8e-9ef3-9bbe2d76a14d)
+<p align="center">
+    <img src="https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/assets/103870239/acec4466-eaae-4b8e-9ef3-9bbe2d76a14d">
 
+<p align="center">
+    <img src="https://i.ibb.co/jTkf3mj/Screenshot-55.png">
 
-![image](https://i.ibb.co/jTkf3mj/Screenshot-55.png)
 
 
 #### Kode A* Tree Search dalam Python3
