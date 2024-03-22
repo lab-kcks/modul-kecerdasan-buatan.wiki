@@ -421,16 +421,14 @@ greedy_search(graph, start_node, goal_node)
 ```
 
 ## A* Tree Search
-A* Tree Search, atau yang lebih dikenal dengan A* Search, menggabungkan kekuatan dari uniform-cost search and greedy search. Dalam pencarian ini, heuristiknya adalah penjumlahan cost dalam UCS, yang dilambangkan dengan g(x), dan biaya dalam greedy search, yang dilambangkan dengan h(x). Biaya yang dijumlahkan dilambangkan dengan f(x). 
+A* Search adalah salah satu jenis searching algorithm yang menggabungkan dua strategi pencarian: uniform-cost search dan greedy search. Dalam A* Search, kita menggunakan rumus f(x) untuk menentukan node mana yang harus dikunjungi selanjutnya. Rumus f(x) terdiri dari dua bagian:
+* g(x): Biaya yang sudah kita keluarkan untuk mencapai node saat ini dari node awal. Ini seperti jarak yang sudah kita tempuh.
+* h(x): Perkiraan biaya yang masih harus kita keluarkan untuk mencapai node tujuan dari node saat ini. Ini seperti perkiraan jarak yang tersisa untuk sampai ke tujuan.
+Dengan menjumlahkan g(x) dan h(x), kita mendapatkan f(x). Node dengan nilai f(x) terkecil akan dipilih untuk dikunjungi selanjutnya.
 
-```
-Heuristik: Poin-poin berikut ini harus diperhatikan terkait heuristik dalam pencarian A*. 
-f(x) = g(x) + h(x) 
+Agar A* Search menemukan solusi optimal (jalur terbaik), perkiraan biaya h(x) harus selalu lebih kecil atau sama dengan biaya sebenarnya. Dengan kata lain, kita harus sedikit meremehkan jarak yang tersisa agar tidak terlalu optimis. Sifat ini disebut "admissibility".
 
-Di sini, h(x) disebut forward cost dan merupakan estimasi dari jarak node saat ini dari node tujuan.
-Dan, g(x) disebut backward cost dan merupakan biaya kumulatif dari sebuah node dari root node.
-Pencarian A* adalah optimal hanya jika untuk semua node, biaya maju untuk sebuah node h(x) meremehkan biaya aktual h*(x) untuk mencapai tujuan. Sifat dari heuristik A* ini disebut dengan admissibility. 
-```
+Jadi, A* Search akan memilih node berdasarkan f(x) terkecil dan terus menjelajahi graph sampai menemukan node tujuan. Dengan memastikan perkiraan biaya yang admissible, A* Search dapat menemukan jalur terbaik dengan efisien.
 
 #### Admissibility
 
@@ -445,7 +443,7 @@ Find the path to reach from S to G using A* search.
 ![image](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/assets/103870239/acec4466-eaae-4b8e-9ef3-9bbe2d76a14d)
 
 
-![image](https://i.ibb.co/NWr0GLZ/Screenshot-54.png)
+![image](https://i.ibb.co/jTkf3mj/Screenshot-55.png)
 
 
 #### Kode A* Tree Search dalam Python3
