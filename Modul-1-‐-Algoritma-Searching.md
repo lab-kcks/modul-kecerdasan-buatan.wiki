@@ -425,7 +425,10 @@ A* Search adalah salah satu jenis searching algorithm yang menggabungkan dua str
 * g(x): Biaya yang sudah kita keluarkan untuk mencapai node saat ini dari node awal. Ini seperti jarak yang sudah kita tempuh.
 * h(x): Perkiraan biaya yang masih harus kita keluarkan untuk mencapai node tujuan dari node saat ini. Ini seperti perkiraan jarak yang tersisa untuk sampai ke tujuan.
 
-Dengan menjumlahkan g(x) dan h(x), kita mendapatkan f(x). Node dengan nilai f(x) terkecil akan dipilih untuk dikunjungi selanjutnya.
+Dengan menjumlahkan g(x) dan h(x), kita mendapatkan f(x). Node dengan nilai f(x) terkecil akan dipilih untuk dikunjungi selanjutnya. Dapat dinotasikan sebagai berikut
+
+<p align="center">
+    <img src="https://i.ibb.co/j6K6Lyd/Screenshot-57.png">
 
 Agar A* Search menemukan solusi optimal (jalur terbaik), perkiraan biaya h(x) harus selalu lebih kecil atau sama dengan biaya sebenarnya. Dengan kata lain, kita harus sedikit meremehkan jarak yang tersisa agar tidak terlalu optimis. Sifat ini disebut "admissibility".
 
