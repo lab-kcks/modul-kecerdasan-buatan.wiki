@@ -445,12 +445,8 @@ Find the path to reach from S to G using A* search.
 ![image](https://github.com/lab-kcks/Modul_Kecerdasan_Buatan/assets/103870239/acec4466-eaae-4b8e-9ef3-9bbe2d76a14d)
 
 
-- **Solution & Path**
-| Step | Path | h(x) | g(x) | f(x) |
-| ---- | ---- | ---- | ---- | ---- |
-|      |      |      |      |      |
+![image](https://i.ibb.co/NWr0GLZ/Screenshot-54.png)
 
-S -> ... -> G 
 
 #### Kode A* Tree Search dalam Python3
 ```python3
